@@ -1,11 +1,10 @@
-# Lenovo Legion Y700 Gen 2 (asphalt, SM8475) - UniXNU macOS 27.3 (26C5035r) - slice 0: kernel only.
-# Goal: XNU comes up at EL1 on the DT platform with the ArmCpu interrupt/timer provider and prints via the
-# DT platform with the ArmCpu interrupt/timer provider; no storage, no display yet, so it stops at
-# "no root" with output only through the DT panic region (ramoops). The GOP display is the first device
-# archive to add once the kernel links.
+# Lenovo Legion Y700 Gen 2 (asphalt, SM8475) - UniXNU macOS 27.3 (26C5035r) - slice 2 (board default).
+# Slice 0 + the device source-storage archive with the SM8475 UFS transport: package/AsphaltUfs is
+# compiled in through -DXNU_ASPHALT_UFS=1 below (CONFIG_XNU_NATIVE_UFS stays n: the UFS kext here is
+# the device archive's, not the framework's XNU_NATIVE_UFS driver). The boot argument
+# native-ufs-probe=13 makes the probe print the GCC/UFSHCI register survey and panic so it stays up.
 # Closure rules (scripts/build-xnu-4k-baseline.sh, verified): ARMCPU=1 => SOURCE_CORECRYPTO14=1 and a
-# platform driver; SOURCE_PTHREAD=1 => SOURCE_CORECRYPTO14=1. Storage closures (SOURCE_STORAGE or NativeAES)
-# are not needed while NATIVE_RAM_BLOCK=0.
+# platform driver; SOURCE_PTHREAD=1 => SOURCE_CORECRYPTO14=1.
 CONFIG_XNU_BUILD_ARCHIVES=y
 CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
 CONFIG_XNU_SOURCE_CORECRYPTO14=y
