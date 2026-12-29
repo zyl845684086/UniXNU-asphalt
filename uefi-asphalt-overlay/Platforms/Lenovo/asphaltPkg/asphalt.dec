@@ -1,0 +1,19 @@
+## @file
+#  Lenovo Legion Y700 Gen 2 (2023, asphalt, SM8475) platform package.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  DEC_SPECIFICATION                   = 0x00010005
+  PACKAGE_NAME                        = asphaltPkg
+  PACKAGE_GUID                        = A7B3C2D1-6E4F-4A5B-8C9D-0E1F2A3B4C5D
+  PACKAGE_VERSION                     = 0.1
+
+[Includes]
+  Include                              # Root Include for the Package
+
+[Guids]
+  ## Package token space. Same value as PLATFORM_GUID in asphalt.dsc.
+  gAsphaltPkgTokenSpaceGuid            = { 0xA7B3C2D1, 0x6E4F, 0x4A5B, { 0x8C, 0x9D, 0x0E, 0x1F, 0x2A, 0x3B, 0x4C, 0x5D } }

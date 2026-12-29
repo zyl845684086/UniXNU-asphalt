@@ -1,0 +1,31 @@
+#
+# Boot Shim Configs -- asphalt (Lenovo Legion Y700 Gen 2, TB320FC, SM8475).
+# DRAFT: copied from liuqin.toml; [uefi_fd] reuses the 0xA7100000/0x300000 placement
+# (pong/sheng/liuqin share it) which is uncovered in the asphalt mainline DT.
+# [boot_image_kernel]/[boot_image] values are inherited from liuqin, not yet re-checked
+# against an asphalt stock boot.img.
+#
+[boot_shim]
+requires_kernel_header = true
+
+#
+# UEFI FD Configs
+#
+[uefi_fd]
+# Same placement as pong, sheng and liuqin (0xA7100000, 3 MiB).
+base = 0xA7100000
+size = 0x300000
+
+#
+# Android Boot Image Kernel Configs
+#
+[boot_image_kernel]
+kernel_compression = "gzip"
+append_dtb         = true
+
+#
+# Android Boot Image Configs
+#
+[boot_image]
+# Inherited: header v4 (header_size 1584, 4096-byte pages). Re-check against asphalt stock boot.img.
+header_version = 4
