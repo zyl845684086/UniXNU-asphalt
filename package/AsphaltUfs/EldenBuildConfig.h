@@ -21,7 +21,7 @@
 #ifdef ASPHALT_ROOT_PARTITION
 #define UFS_ROOT_PARTITION ASPHALT_ROOT_PARTITION
 #else
-#define UFS_ROOT_PARTITION "unixnu"
+#define UFS_ROOT_PARTITION "userdata"
 #endif
 #endif
 #endif

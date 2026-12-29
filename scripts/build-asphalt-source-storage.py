@@ -132,7 +132,8 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
     if not with_ufs:
         config = tree.parent / ".config"
         with_ufs = config.is_file() and "-DXNU_ASPHALT_UFS=1" in config.read_text()
-    root_part = os.environ.get("ASPHALT_ROOT_PARTITION", "unixnu")
+    # Must match board.toml [userdata] target_partition and the GPT entry on the tablet.
+    root_part = os.environ.get("ASPHALT_ROOT_PARTITION", "userdata")
 
     includes = [
         output,
