@@ -4,7 +4,7 @@
 // switches that the iPadOS 17 archive got on the command line live here.
 #ifndef ELDEN_BUILD_CONFIG_H
 #define ELDEN_BUILD_CONFIG_H
-#ifndef NATIVE_UFS_SM8750
+#if !defined(NATIVE_UFS_SM8475) && !defined(NATIVE_UFS_SM8750)
 #define NATIVE_UFS_SM8750 1          // SM8750 GCC branches, LUN discovery, link wake
 #endif
 #ifndef NATIVE_UFS_READ_ONLY
